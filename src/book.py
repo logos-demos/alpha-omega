@@ -38,7 +38,7 @@ BOOKS = (
     Book("hns", "worse-is-better/human-nature-slang", "Human Nature Slang", "HNS", ">_"),
     Book("nsh", "the-third-mountain/nsh", "NSHhнη", "NSH", "山三"),
     Book("snh", "the-old-books/seneh-nahas-hasen", "Seneh · Nahas · Hasen", "SNH", "סנה"),
-    Book("hsn", "thedynamiclinker/human-says-nonsense", "Humans, Science, Nature", "HSN", "⋮"),
+    Book("hsn", "yhwhs-sacred-landfill/human-says-nonsense", "Humans, Science, Nature", "HSN", "⋮"),
 )
 BOOK = {book.key: book for book in BOOKS}
 IMPORTS = {
@@ -721,7 +721,7 @@ def sync_projects():
                 if (source / name).is_file():
                     write(project / "etc/imports" / key / name, (source / name).read_bytes())
         print(f"Updated build tools and imported vocabulary in {project}")
-    playground = workspace / "thedynamiclinker/super-human-nonsense"
+    playground = workspace / "yhwhs-sacred-landfill/super-human-nonsense"
     if (playground / "scripts/reader.py").is_file():
         sources = {key: project / "etc" for key, project in projects.items()}
         graph = graph_export(Lexicon(sources, set(sources)))
